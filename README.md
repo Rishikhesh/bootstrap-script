@@ -75,7 +75,7 @@ dotfiles/ai/
   `enabledPlugins` + `extraKnownMarketplaces`, and Claude Code installs them on
   first launch.
 - Not tracked (see `.gitignore`): `skills/synced` and `skills/.trash` (managed by
-  Claude Code) and impeccable's binary (downloaded on first use).
+  Claude Code).
 
 ## Developer shell shortcuts
 
