@@ -43,6 +43,8 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # ---- SSH (brew openssh) ----
 export PATH="$BREW_PREFIX/opt/openssh/bin:$PATH"
+# brew's ssh can't read the macOS Keychain; Apple's ssh-add loads stored passphrases into the agent
+/usr/bin/ssh-add --apple-load-keychain -q 2>/dev/null
 
 # ---- Local bin ----
 export PATH="$HOME/.local/bin:$PATH"

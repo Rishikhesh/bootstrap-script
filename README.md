@@ -91,7 +91,6 @@ dotfiles/ai/
 - Secrets live in `~/.env.secrets` (gitignored, auto-created empty).
 - SSH: script generates a single `id_ed25519` (auth + commit signing). Upload
   the printed public key to your GitHub account. All repos use
-  plain `git@github.com:...` remotes; that host falls back to `id_ed25519` when
-  `id_ed25519_personal` is absent (fresh machine), so a single key is enough.
+  plain `git@github.com:...` remotes, which use `id_ed25519`.
 - After first run: add the printed SSH key to GitHub, open Rectangle + Raycast
   once for macOS permissions, restart the terminal.

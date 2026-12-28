@@ -103,7 +103,7 @@ fi
 if ssh-add -l 2>/dev/null | grep -q "$(ssh-keygen -lf "$KEY.pub" | awk '{print $2}')"; then
   log "SSH key already loaded in agent"
 else
-  ssh-add --apple-use-keychain "$KEY" 2>/dev/null || ssh-add "$KEY" || true
+  /usr/bin/ssh-add --apple-use-keychain "$KEY" 2>/dev/null || ssh-add "$KEY" || true
 fi
 
 # ----------------------------
@@ -146,8 +146,7 @@ fi
 # Link every package folder under dotfiles/ (zsh, ssh, bat, fastfetch, ...).
 # Add a new tool = add a new folder; no script edit needed.
 # --restow cleans stale links first so re-runs converge instead of erroring.
-# The `git` module uses --no-folding so ~/.config/git stays a real directory,
-# leaving room for the machine-local work.local beside the linked config.
+# The `git` module uses --no-folding so ~/.config/git stays a real directory.
 for pkg in "${STOW_PKGS[@]}"; do
   flags=(--restow)
   [[ "$pkg" == "git" ]] && flags+=(--no-folding)
@@ -161,9 +160,9 @@ log "Dotfiles linked"
 # ----------------------------
 # Personal identity lives in the tracked, stowed file ~/.config/git/config.
 # Nothing is written with `git config --global` anymore, so re-runs never
-# clobber your settings. Two housekeeping steps:
+# clobber your settings.
 
-# 1) Retire any legacy ~/.gitconfig — it has HIGHER precedence than the XDG
+# Retire any legacy ~/.gitconfig — it has HIGHER precedence than the XDG
 #    file and would silently shadow the stowed config. Back it up once.
 if [[ -f "$HOME/.gitconfig" && ! -L "$HOME/.gitconfig" ]]; then
   backup="$HOME/.gitconfig.backup.$(date +%Y%m%d%H%M%S)"
@@ -171,21 +170,7 @@ if [[ -f "$HOME/.gitconfig" && ! -L "$HOME/.gitconfig" ]]; then
   mv "$HOME/.gitconfig" "$backup"
 fi
 
-# 2) Seed a machine-local work identity template (untracked). Repos under
-#    ~/work/ use it via the includeIf in the stowed config. Never overwritten.
-WORK_LOCAL="$HOME/.config/git/work.local"
-if [[ ! -e "$WORK_LOCAL" ]]; then
-  log "Seeding work identity template at $WORK_LOCAL (edit with your work details)"
-  cat > "$WORK_LOCAL" <<'EOF'
-# Machine-local work identity — NOT tracked in the dotfiles repo.
-# Applies to any repo under ~/work/ (see includeIf in ~/.config/git/config).
-[user]
-	name = rishikhesh
-	email = dev@cypherd.io
-	# signingkey = ~/.ssh/id_ed25519_work.pub
-EOF
-fi
-log "Git config linked (personal) + work.local ready"
+log "Git config linked"
 
 # ----------------------------
 # Start Colima
