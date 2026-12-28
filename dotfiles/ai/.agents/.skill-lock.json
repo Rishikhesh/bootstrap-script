@@ -73,15 +73,6 @@
       "installedAt": "2026-04-04T09:26:00.019Z",
       "updatedAt": "2026-10-04T23:21:39.359Z"
     },
-    "agent-pay": {
-      "source": "CypherD-IO/agent-pay",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/CypherD-IO/agent-pay.git",
-      "skillPath": "skills/agent-pay/SKILL.md",
-      "skillFolderHash": "445e618ead1f9ca0fd985d0c4df403baf4b2592c",
-      "installedAt": "2026-04-30T10:39:53.155Z",
-      "updatedAt": "2026-04-30T10:39:53.155Z"
-    },
     "embedded-captions": {
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
