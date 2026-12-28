@@ -23,9 +23,3 @@
 
 [rerere]
 	enabled = true
-
-# Work identity lives outside this repo (machine-local, not tracked).
-# The bootstrap script writes a ~/.config/git/work.local template.
-# Any repo under ~/work/ overrides user/email/signingkey from that file.
-[includeIf "gitdir:~/work/"]
-	path = ~/.config/git/work.local
