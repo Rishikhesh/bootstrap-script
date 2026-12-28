@@ -108,8 +108,3 @@ export PATH="$PATH:/Users/rixhy/.lmstudio/bin"
 # bun completions
 [ -s "/Users/rixhy/.bun/_bun" ] && source "/Users/rixhy/.bun/_bun"
 eval "$(rbenv init - zsh)"
-
-# Android / React Native
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
-export JAVA_HOME="$(/usr/libexec/java_home -v 21 2>/dev/null)"
