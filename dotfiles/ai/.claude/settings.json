@@ -3,7 +3,8 @@
     "superpowers@claude-plugins-official": true,
     "andrej-karpathy-skills@karpathy-skills": true,
     "ponytail@ponytail": true,
-    "typesafe@typesafe-ai": true
+    "typesafe@typesafe-ai": true,
+    "unslop@heydamir": true
   },
   "extraKnownMarketplaces": {
     "superpowers-marketplace": {
@@ -56,10 +57,17 @@
         "source": "github",
         "repo": "typesafe-ai/skills"
       }
+    },
+    "heydamir": {
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
     }
   },
-  "effortLevel": "xhigh",
+  "effortLevel": "medium",
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
+  "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true
 }
